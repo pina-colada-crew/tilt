@@ -94,6 +94,7 @@ func ProvideHeadsUpServer(
 	r.HandleFunc("/api/websocket_token", s.WebsocketToken)
 	r.HandleFunc("/ws/view", s.ViewWebsocket)
 	r.HandleFunc("/api/set_tiltfile_args", s.HandleSetTiltfileArgs).Methods("POST")
+	r.HandleFunc("/api/metrics/cluster", s.GetClusterMetrics)
 
 	r.PathPrefix("/").Handler(s.cookieWrapper(assetServer))
 

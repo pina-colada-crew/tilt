@@ -6,6 +6,7 @@ import { ReactComponent as LogoWordmarkSvg } from "./assets/svg/logo-wordmark.sv
 import { ReactComponent as TableViewSvg } from "./assets/svg/table-view-icon.svg"
 import { CustomNav } from "./CustomNav"
 import { GlobalNav, GlobalNavProps } from "./GlobalNav"
+import { MetricsPanel } from "./MetricsPanel"
 import { usePathBuilder } from "./PathBuilder"
 import {
   AllResourceStatusSummary,
@@ -178,6 +179,7 @@ export default function HeaderBar({
           resources={resources}
           isSocketConnected={isSocketConnected}
         />
+        <MetricsPanel />
         <CustomNav view={view} />
         <GlobalNav {...globalNavProps} />
       </HeaderBarRoot>
