@@ -105,7 +105,7 @@ check_yarn() {
     # We just need corepack or yarn available
     if command -v yarn &> /dev/null; then
         local version
-        version=$(yarn --version 2>/dev/null || echo "unknown")
+        version=$(COREPACK_ENABLE_DOWNLOAD_PROMPT=0 yarn --version 2>/dev/null || echo "unknown")
         print_ok "Yarn" "$version" "bundled in project"
     elif command -v corepack &> /dev/null; then
         print_ok "Yarn" "via corepack" "bundled in project"
